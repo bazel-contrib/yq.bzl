@@ -3,6 +3,7 @@ load("@bazel_lib//lib:diff_test.bzl", "diff_test")
 load("@bazel_lib//lib:testing.bzl", "assert_contains")
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
 load("//yq:yq.bzl", "yq", "yq_test")
+load(":platforms_test.bzl", "platforms_use_no_aliases_test")
 
 exports_files(
     [
@@ -515,3 +516,5 @@ diff_test(
     file1 = "genrule_output.yaml",
     file2 = "a.yaml",
 )
+
+platforms_use_no_aliases_test(name = "platforms_use_no_aliases_test")
